@@ -17,6 +17,8 @@ import java.util.Set;
 public class ContenidoController {
 
     private final ContenidoRepository contenidos;
+    private final com.mpaz.backend.repositorio.UnidadRepository unidades;
+    private final com.mpaz.backend.repositorio.SolicitudCambioRepository solicitudes;
 
     private static final Set<String> ASIGNATURAS = Set.of(
             "Matemática",
@@ -26,9 +28,9 @@ public class ContenidoController {
     );
 
     public ContenidoController(
-            ContenidoRepository contenidos
+            ContenidoRepository contenidos, com.mpaz.backend.repositorio.UnidadRepository unidades, com.mpaz.backend.repositorio.SolicitudCambioRepository solicitudes
     ) {
-        this.contenidos = contenidos;
+        this.contenidos = contenidos; this.unidades=unidades; this.solicitudes=solicitudes;
     }
 
     public record NuevoContenido(
@@ -41,7 +43,7 @@ public class ContenidoController {
             String alternativaB,
             String alternativaC,
             String alternativaD,
-            String respuestaCorrecta
+            String respuestaCorrecta, Long unidadId
     ) {}
 
     public record Intentos(
@@ -59,7 +61,7 @@ public class ContenidoController {
                         .equals("ROLE_ESTUDIANTE"));
 
         if (estudiante) {
-            return contenidos.findByEstado("AUTORIZADO");
+            return contenidos.findByEstado("AUTORIZADO").stream().filter(c->c.unidad!=null&&"AUTORIZADO".equals(c.unidad.estado)&&c.unidad.asignatura.activa).toList();
         }
 
         return contenidos.findAll();
@@ -80,7 +82,7 @@ public class ContenidoController {
             return contenidos.findByAsignaturaAndEstado(
                     asignatura,
                     "AUTORIZADO"
-            );
+            ).stream().filter(c->c.unidad!=null&&"AUTORIZADO".equals(c.unidad.estado)&&c.unidad.asignatura.activa).toList();
         }
 
         return contenidos.findByAsignatura(asignatura);
@@ -92,8 +94,7 @@ public class ContenidoController {
             @RequestBody NuevoContenido datos
     ) {
 
-        if (datos.asignatura() == null ||
-                !ASIGNATURAS.contains(datos.asignatura()) ||
+        if (datos == null || datos.unidadId()==null ||
                 vacio(datos.objetivo()) ||
                 vacio(datos.titulo()) ||
                 vacio(datos.descripcion()) ||
@@ -119,8 +120,10 @@ public class ContenidoController {
             );
         }
 
+        com.mpaz.backend.modelo.Unidad unidad=unidades.findById(datos.unidadId()).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Unidad no encontrada"));
+        if(!"AUTORIZADO".equals(unidad.estado)||!unidad.asignatura.activa||(datos.asignatura()!=null&&!unidad.asignatura.nombre.equals(datos.asignatura()))) throw new ResponseStatusException(HttpStatus.CONFLICT,"Unidad no autorizada o asignatura incompatible");
         Contenido contenido = new Contenido(
-                datos.asignatura(),
+                unidad.asignatura.nombre,
                 datos.objetivo(),
                 datos.titulo(),
                 datos.descripcion(),
@@ -133,6 +136,7 @@ public class ContenidoController {
                 "PENDIENTE"
         );
 
+        contenido.unidad=unidad;
         return contenidos.save(contenido);
     }
 
@@ -149,6 +153,7 @@ public class ContenidoController {
 
         Contenido contenido = buscarContenido(id);
 
+        if(!"PENDIENTE".equals(contenido.estado)||contenido.unidad==null||!"AUTORIZADO".equals(contenido.unidad.estado)||!contenido.unidad.asignatura.activa||solicitudes.existsByTipoAndPropuestaIdAndEstado("ACTIVIDAD",id,"PENDIENTE")) throw new ResponseStatusException(HttpStatus.CONFLICT,"No se puede autorizar directamente");
         contenido.estado = "AUTORIZADO";
 
         return contenidos.save(contenido);

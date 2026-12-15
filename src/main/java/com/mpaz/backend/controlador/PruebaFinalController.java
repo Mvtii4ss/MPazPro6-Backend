@@ -15,22 +15,22 @@ import java.nio.charset.StandardCharsets;
 @RequestMapping("/api")
 @Transactional
 public class PruebaFinalController {
-    private final PruebaFinalRepository pruebas;
+    private final PruebaFinalRepository pruebas; private final UnidadRepository unidades; private final SolicitudCambioRepository solicitudes;
     private final PreguntaPruebaRepository preguntas;
     private final IntentoPruebaRepository intentos;
     private final RespuestaPruebaRepository respuestas;
     private static final Set<String> LETRAS = Set.of("A","B","C","D");
     private static final Set<String> ASIGNATURAS = Set.of("Matemática","Lenguaje y Comunicación","Ciencias Naturales","Historia, Geografía y Ciencias Sociales");
-    public PruebaFinalController(PruebaFinalRepository pruebas, PreguntaPruebaRepository preguntas, IntentoPruebaRepository intentos, RespuestaPruebaRepository respuestas) {
-        this.pruebas=pruebas; this.preguntas=preguntas; this.intentos=intentos; this.respuestas=respuestas;
+    public PruebaFinalController(PruebaFinalRepository pruebas, PreguntaPruebaRepository preguntas, IntentoPruebaRepository intentos, RespuestaPruebaRepository respuestas, UnidadRepository unidades, SolicitudCambioRepository solicitudes) {
+        this.unidades=unidades;this.solicitudes=solicitudes;this.pruebas=pruebas; this.preguntas=preguntas; this.intentos=intentos; this.respuestas=respuestas;
     }
     public record NuevaPregunta(String pregunta,String alternativaA,String alternativaB,String alternativaC,String alternativaD,String respuestaCorrecta) {}
-    public record NuevaPrueba(String asignatura,String titulo,String objetivo,Integer maxIntentos,List<NuevaPregunta> preguntas) {}
+    public record NuevaPrueba(String asignatura,String titulo,String objetivo,Integer maxIntentos,List<NuevaPregunta> preguntas,Long unidadId) {}
     public record Limite(Integer maxIntentos) {}
     public record Seleccion(Long preguntaId,String respuesta) {}
     public record Envio(List<Seleccion> respuestas) {}
     public record PreguntaVista(Long id,int orden,String pregunta,String alternativaA,String alternativaB,String alternativaC,String alternativaD,String respuestaCorrecta) {}
-    public record PruebaVista(Long id,String asignatura,String titulo,String objetivo,String estado,int maxIntentos,String creador,int cantidadPreguntas,long intentosUtilizados) {}
+    public record PruebaVista(Long id,String asignatura,String titulo,String objetivo,String estado,int maxIntentos,String creador,int cantidadPreguntas,long intentosUtilizados,Long unidadId) {}
     public record Detalle(PruebaVista prueba,List<PreguntaVista> preguntas) {}
     public record RespuestaVista(Long preguntaId,int orden,String pregunta,String alternativaA,String alternativaB,String alternativaC,String alternativaD,String respuesta,boolean correcta,String respuestaCorrecta) {}
     public record IntentoVista(Long id,Long pruebaId,String estudiante,String asignatura,String titulo,String objetivo,int intento,int correctas,int incorrectas,int rendimiento,String estado,String docente,LocalDateTime fecha,int maxIntentos,String fortaleza,String reforzar) {}
@@ -41,22 +41,22 @@ public class PruebaFinalController {
     private static void limite(Integer n){if(n==null||n<1||n>20)throw error(HttpStatus.BAD_REQUEST,"Intentos entre 1 y 20");}
     private PruebaFinal buscar(Long id){return pruebas.findById(id).orElseThrow(()->error(HttpStatus.NOT_FOUND,"Prueba no encontrada"));}
     private PruebaFinal bloquear(Long id){return pruebas.buscarParaActualizar(id).orElseThrow(()->error(HttpStatus.NOT_FOUND,"Prueba no encontrada"));}
-    private void autorizada(PruebaFinal p){if(!"AUTORIZADO".equals(p.estado))throw error(HttpStatus.FORBIDDEN,"Prueba no autorizada");}
-    private PruebaVista vista(PruebaFinal p,String estudiante){return new PruebaVista(p.id,p.asignatura,p.titulo,p.objetivo,p.estado,p.maxIntentos,p.creador,preguntas.findByPrueba_IdOrderByOrdenAsc(p.id).size(),estudiante==null?0:intentos.countByPrueba_IdAndEstudiante(p.id,estudiante));}
+    private void autorizada(PruebaFinal p){if(!"AUTORIZADO".equals(p.estado)||p.unidad==null||!"AUTORIZADO".equals(p.unidad.estado)||!p.unidad.asignatura.activa)throw error(HttpStatus.FORBIDDEN,"Prueba no autorizada");}
+    private PruebaVista vista(PruebaFinal p,String estudiante){return new PruebaVista(p.id,p.asignatura,p.titulo,p.objetivo,p.estado,p.maxIntentos,p.creador,preguntas.findByPrueba_IdOrderByOrdenAsc(p.id).size(),estudiante==null?0:intentos.countByPrueba_IdAndEstudiante(p.id,estudiante),p.unidad==null?null:p.unidad.id);}
     private Detalle detalle(PruebaFinal p,String estudiante,boolean clave){return new Detalle(vista(p,estudiante),preguntas.findByPrueba_IdOrderByOrdenAsc(p.id).stream().map(q->new PreguntaVista(q.id,q.orden,q.pregunta,q.alternativaA,q.alternativaB,q.alternativaC,q.alternativaD,clave?q.respuestaCorrecta:null)).toList());}
     @PostMapping("/docente/pruebas") @ResponseStatus(HttpStatus.CREATED)
     public Detalle crear(@RequestBody NuevaPrueba d,Authentication auth){
-        if(d==null||d.asignatura()==null||!ASIGNATURAS.contains(d.asignatura())||!texto(d.titulo(),255)||!texto(d.objetivo(),1000)||d.preguntas()==null||d.preguntas().size()<2||d.preguntas().size()>30)throw error(HttpStatus.BAD_REQUEST,"Datos inválidos: se requieren 2 a 30 preguntas");
+        if(d==null||d.unidadId()==null||!texto(d.titulo(),255)||!texto(d.objetivo(),1000)||d.preguntas()==null||d.preguntas().size()<2||d.preguntas().size()>30)throw error(HttpStatus.BAD_REQUEST,"Datos inválidos: se requieren 2 a 30 preguntas");
         limite(d.maxIntentos());
         for(NuevaPregunta q:d.preguntas())if(q==null||!texto(q.pregunta(),1000)||!texto(q.alternativaA(),1000)||!texto(q.alternativaB(),1000)||!texto(q.alternativaC(),1000)||!texto(q.alternativaD(),1000)||!letra(q.respuestaCorrecta()))throw error(HttpStatus.BAD_REQUEST,"Pregunta inválida");
-        PruebaFinal p=new PruebaFinal();p.asignatura=d.asignatura();p.titulo=d.titulo().trim();p.objetivo=d.objetivo().trim();p.maxIntentos=d.maxIntentos();p.creador=auth.getName();pruebas.save(p);
+        Unidad u=unidades.findById(d.unidadId()).orElseThrow(()->error(HttpStatus.NOT_FOUND,"Unidad no encontrada"));if(!"AUTORIZADO".equals(u.estado)||!u.asignatura.activa||(d.asignatura()!=null&&!u.asignatura.nombre.equals(d.asignatura())))throw error(HttpStatus.CONFLICT,"Unidad no autorizada o asignatura incompatible"); PruebaFinal p=new PruebaFinal();p.unidad=u;p.asignatura=u.asignatura.nombre;p.titulo=d.titulo().trim();p.objetivo=d.objetivo().trim();p.maxIntentos=d.maxIntentos();p.creador=auth.getName();pruebas.save(p);
         int orden=0;for(NuevaPregunta q:d.preguntas()){PreguntaPrueba x=new PreguntaPrueba();x.prueba=p;x.orden=++orden;x.pregunta=q.pregunta();x.alternativaA=q.alternativaA();x.alternativaB=q.alternativaB();x.alternativaC=q.alternativaC();x.alternativaD=q.alternativaD();x.respuestaCorrecta=q.respuestaCorrecta();preguntas.save(x);}return detalle(p,null,true);
     }
     @GetMapping({"/docente/pruebas","/utp/pruebas"}) public List<PruebaVista> listar(){return pruebas.findAll().stream().map(p->vista(p,null)).toList();}
     @GetMapping({"/docente/pruebas/{id}","/utp/pruebas/{id}"}) public Detalle revisar(@PathVariable Long id){return detalle(buscar(id),null,true);}
     @PutMapping("/docente/pruebas/{id}/intentos") public PruebaVista configurar(@PathVariable Long id,@RequestBody Limite d){limite(d.maxIntentos());PruebaFinal p=bloquear(id);p.maxIntentos=d.maxIntentos();return vista(p,null);}
-    @PatchMapping("/utp/pruebas/{id}/autorizar") public PruebaVista autorizar(@PathVariable Long id){PruebaFinal p=bloquear(id);p.estado="AUTORIZADO";return vista(p,null);}
-    @GetMapping("/estudiante/pruebas") public List<PruebaVista> disponibles(@RequestParam(required=false) String asignatura,Authentication auth){return (asignatura==null?pruebas.findByEstado("AUTORIZADO"):pruebas.findByEstadoAndAsignatura("AUTORIZADO",asignatura)).stream().map(p->vista(p,auth.getName())).toList();}
+    @PatchMapping("/utp/pruebas/{id}/autorizar") public PruebaVista autorizar(@PathVariable Long id){PruebaFinal p=bloquear(id);if(!"PENDIENTE".equals(p.estado)||p.unidad==null||!"AUTORIZADO".equals(p.unidad.estado)||!p.unidad.asignatura.activa||solicitudes.existsByTipoAndPropuestaIdAndEstado("PRUEBA",id,"PENDIENTE"))throw error(HttpStatus.CONFLICT,"No se puede autorizar directamente");p.estado="AUTORIZADO";return vista(p,null);}
+    @GetMapping("/estudiante/pruebas") public List<PruebaVista> disponibles(@RequestParam(required=false) String asignatura,Authentication auth){return (asignatura==null?pruebas.findByEstado("AUTORIZADO"):pruebas.findByEstadoAndAsignatura("AUTORIZADO",asignatura)).stream().filter(p->p.unidad!=null&&"AUTORIZADO".equals(p.unidad.estado)&&p.unidad.asignatura.activa).map(p->vista(p,auth.getName())).toList();}
     @GetMapping("/estudiante/pruebas/{id}") public Detalle ver(@PathVariable Long id,Authentication auth){PruebaFinal p=buscar(id);autorizada(p);return detalle(p,auth.getName(),false);}
     @PostMapping("/estudiante/pruebas/{id}/intentos") @ResponseStatus(HttpStatus.CREATED)
     public DetalleIntento enviar(@PathVariable Long id,@RequestBody Envio d,Authentication auth){

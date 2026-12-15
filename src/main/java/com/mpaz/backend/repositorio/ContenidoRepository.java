@@ -15,4 +15,6 @@ public interface ContenidoRepository
             String asignatura,
             String estado
     );
+
+    List<Contenido> findByUnidad_IdOrderByIdAsc(Long id);
 }

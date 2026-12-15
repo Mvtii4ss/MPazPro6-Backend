@@ -1,0 +1,128 @@
+U	MA06	1	Números y operaciones	Resolver problemas con números naturales, fracciones, decimales y porcentajes.
+M	Fracciones y decimales	Una fracción representa partes iguales de un entero. Para sumar fracciones con distinto denominador, busca un denominador común. Por ejemplo, 1/2 + 1/4 = 3/4. Una fracción también puede escribirse como decimal: 3/4 = 0,75.	MA06/Unidad-01/MA06-U01-Guia-01.pdf	MA06-U01-Guia-01.pdf
+M	Porcentajes y operaciones	Un porcentaje expresa una cantidad de cada cien. Para calcular 25% de 80, multiplica 80 por 0,25: obtienes 20. En operaciones combinadas resuelve primero paréntesis, luego multiplicaciones y divisiones, finalmente sumas y restas.	MA06/Unidad-01/MA06-U01-Guia-02.pdf	MA06-U01-Guia-02.pdf
+Q	¿Cuánto es 1/2 + 1/4?	1/8	2/6	1/4	3/4	D
+Q	¿Cuánto es 25% de 80?	60	40	20	25	C
+Q	¿Qué decimal equivale a 3/5?	0,3	1,5	0,5	0,6	D
+Q	¿Cuánto es 8 + 4 × 3?	36	24	20	15	C
+Q	¿Cuánto es 2/3 + 1/6?	3/9	1/2	2/9	5/6	D
+U	MA06	2	Patrones y álgebra	Reconocer patrones y resolver ecuaciones sencillas.
+M	Patrones numéricos	Un patrón es una regla que permite continuar una secuencia. En 4, 7, 10, 13 se suma 3 cada vez. Una regla también puede relacionar la posición n con el término: 3n + 1.	MA06/Unidad-02/MA06-U02-Guia-01.pdf	MA06-U02-Guia-01.pdf
+M	Ecuaciones y equilibrio	Una ecuación expresa una igualdad con una incógnita. Mantén el equilibrio realizando la misma operación en ambos lados. Si x + 7 = 15, resta 7 a ambos lados: x = 8.	MA06/Unidad-02/MA06-U02-Guia-02.pdf	MA06-U02-Guia-02.pdf
+Q	¿Qué sigue en 4, 7, 10, 13?	15	18	17	16	D
+Q	¿Cuál es x si x + 7 = 15?	7	22	8	9	C
+Q	¿Cuál es x si 3x = 21?	18	6	7	24	C
+Q	¿Qué regla genera 2, 4, 6, 8?	2n	3n	n+2	n-2	A
+Q	¿Cuál es x si x - 4 = 9?	36	9	13	5	C
+U	MA06	3	Geometría y medición	Calcular perímetros, áreas y volúmenes de figuras y cuerpos simples.
+M	Perímetro y área	El perímetro mide el contorno; el área mide la superficie. Un rectángulo de 6 cm por 4 cm tiene perímetro 20 cm y área 24 cm². El área de un triángulo es base por altura dividida por dos.	MA06/Unidad-03/MA06-U03-Guia-01.pdf	MA06-U03-Guia-01.pdf
+M	Volumen y unidades	El volumen mide el espacio ocupado por un cuerpo. En un prisma rectangular se multiplica largo por ancho por alto. Un cubo de arista 3 cm ocupa 27 cm³.	MA06/Unidad-03/MA06-U03-Guia-02.pdf	MA06-U03-Guia-02.pdf
+Q	Área de un rectángulo de 6 × 4 cm	10 cm²	20 cm²	48 cm²	24 cm²	D
+Q	Perímetro de un cuadrado de lado 5 cm	15 cm	10 cm	25 cm	20 cm	D
+Q	Área de triángulo de base 10 y altura 6	40	60	30	16	C
+Q	Volumen de cubo de arista 3 cm	12 cm³	18 cm³	9 cm³	27 cm³	D
+Q	Unidad apropiada para volumen	cm³	cm²	kg	cm	A
+U	MA06	4	Datos y probabilidades	Interpretar datos y describir probabilidades simples.
+M	Tablas y gráficos	Una tabla de frecuencias indica cuántas veces aparece un dato. Un gráfico de barras compara frecuencias; la altura de cada barra representa su cantidad. La media se calcula sumando los valores y dividiendo por su número.	MA06/Unidad-04/MA06-U04-Guia-01.pdf	MA06-U04-Guia-01.pdf
+M	Azar y probabilidad	Un evento seguro ocurre siempre y uno imposible nunca. Si todos los resultados son igualmente probables, divide los casos favorables por los posibles. En un dado justo, sacar un número par tiene probabilidad 3/6.	MA06/Unidad-04/MA06-U04-Guia-02.pdf	MA06-U04-Guia-02.pdf
+Q	Media de 4, 6 y 8	4	6	18	8	B
+Q	Probabilidad de cara en moneda justa	1/3	1	0	1/2	D
+Q	Probabilidad de número par en dado justo	1/6	1	1/2	2/3	C
+Q	¿Qué muestra una frecuencia?	Orden alfabético	Unidad de longitud	Color del dato	Cantidad de apariciones	D
+Q	Probabilidad de evento imposible	0	1	1/2	2	A
+U	LE06	1	Comprensión lectora	Identificar información explícita, inferir y fundamentar interpretaciones.
+M	Ideas principales e inferencias	La idea principal resume lo esencial de un texto. Una inferencia combina pistas del texto con conocimientos previos. Ejemplo: Camila guardó un paraguas antes de salir al cielo oscuro; se puede inferir que esperaba lluvia.	LE06/Unidad-01/LE06-U01-Guia-01.pdf	LE06-U01-Guia-01.pdf
+M	Hechos y opiniones	Un hecho puede comprobarse; una opinión expresa una valoración. “La biblioteca abre a las nueve” es verificable. “La biblioteca es maravillosa” expresa una opinión. Al argumentar, apoya tu interpretación con evidencia textual.	LE06/Unidad-01/LE06-U01-Guia-02.pdf	LE06-U01-Guia-02.pdf
+Q	¿Qué es una inferencia?	Conclusión basada en pistas	Título del texto	Lista de personajes	Copia literal	A
+Q	¿Cuál es un hecho?	El libro tiene 120 páginas	Es precioso	Es aburrido	Es el mejor libro	A
+Q	¿Qué resume lo esencial?	Una coma	La portada	Un ejemplo aislado	Idea principal	D
+Q	¿Qué apoya una interpretación?	El tamaño de letra	El color de la tapa	Evidencia del texto	Una suposición sin pistas	C
+Q	Zapatos mojados y paraguas sugieren	Que no salió	Que pudo llover	Que nevó necesariamente	Que perdió un libro	B
+U	LE06	2	Poesía y lenguaje figurado	Interpretar imágenes, comparaciones y recursos poéticos.
+M	Versos y estrofas	Un verso es una línea de un poema; una estrofa agrupa versos. La rima consiste en la repetición de sonidos al final de versos. No todos los poemas tienen rima.	LE06/Unidad-02/LE06-U02-Guia-01.pdf	LE06-U02-Guia-01.pdf
+M	Metáfora y comparación	Una comparación establece semejanza mediante palabras como “como”. Una metáfora identifica figuradamente dos elementos: “tus ojos son estrellas”. La personificación atribuye acciones humanas a objetos o animales.	LE06/Unidad-02/LE06-U02-Guia-02.pdf	LE06-U02-Guia-02.pdf
+Q	Una línea de un poema es	Estrofa	Párrafo obligatorio	Verso	Novela	C
+Q	“Corre como el viento” es	Rima	Hecho histórico	Metáfora sin comparación	Comparación	D
+Q	“El viento susurraba” es	Ecuación	Enumeración	Personificación	Noticia	C
+Q	Grupo de versos	Título	Letra	Estrofa	Capítulo	C
+Q	“Tus ojos son estrellas” es	Metáfora	Instrucción	Dato estadístico	Pregunta literal	A
+U	LE06	3	Escritura y producción de textos	Planificar, redactar, revisar y editar textos coherentes.
+M	Planificación de textos	Antes de escribir define propósito, destinatario y tema. Organiza las ideas en inicio, desarrollo y cierre. En un relato, presenta personajes, conflicto y resolución.	LE06/Unidad-03/LE06-U03-Guia-01.pdf	LE06-U03-Guia-01.pdf
+M	Revisión y conectores	Revisar implica mejorar claridad y coherencia; editar implica corregir ortografía y puntuación. Los conectores enlazan ideas: porque indica causa, sin embargo contraste y finalmente cierre.	LE06/Unidad-03/LE06-U03-Guia-02.pdf	LE06-U03-Guia-02.pdf
+Q	Primer paso al escribir	Borrar todo	Planificar	Memorizar	Publicar sin revisar	B
+Q	Conector de contraste	Sin embargo	Finalmente	Además	Porque	A
+Q	¿Qué mejora la edición?	Ortografía y puntuación	El clima	La cantidad de lectores automáticamente	El precio	A
+Q	Conector de causa	Pero	Aunque	Porque	Finalmente	C
+Q	¿Qué presenta un relato al inicio?	Solo la solución	La bibliografía obligatoria	Personajes y situación	Una tabla de datos siempre	C
+U	LE06	4	Comunicación oral	Expresar ideas claramente y participar en conversaciones respetuosas.
+M	Exposición oral	Una exposición tiene introducción, desarrollo y cierre. Utiliza ejemplos, voz audible y un ritmo comprensible. Las notas breves ayudan a recordar ideas sin leer todo el texto.	LE06/Unidad-04/LE06-U04-Guia-01.pdf	LE06-U04-Guia-01.pdf
+M	Escucha activa y diálogo	Escuchar activamente implica atender, no interrumpir y formular preguntas pertinentes. Para disentir, explica tu razón con respeto y reconoce otras perspectivas.	LE06/Unidad-04/LE06-U04-Guia-02.pdf	LE06-U04-Guia-02.pdf
+Q	¿Qué ayuda a una exposición clara?	Hablar sin pausa	Leer sin mirar nunca	Cambiar tema al azar	Organizar ideas	D
+Q	Escucha activa implica	Interrumpir	Atender y preguntar	Ignorar	Gritar	B
+Q	¿Cómo expresar desacuerdo?	Con respeto y razones	Sin escuchar	Con insultos	Imponiendo la idea	A
+Q	Parte final de una exposición	Introducción	Cierre	Título	Saludo inicial	B
+Q	Notas breves ayudan a	Eliminar el tema	Evitar comprender	Sustituir toda preparación	Recordar ideas clave	D
+U	CN06	1	Seres vivos	Comprender la fotosíntesis y las relaciones alimentarias.
+M	Fotosíntesis	Las plantas utilizan energía luminosa, agua y dióxido de carbono para fabricar azúcares y liberar oxígeno. La clorofila capta luz. La fotosíntesis sostiene muchas cadenas alimentarias.	CN06/Unidad-01/CN06-U01-Guia-01.pdf	CN06-U01-Guia-01.pdf
+M	Cadenas alimentarias	Los productores fabrican su alimento; los consumidores obtienen energía al alimentarse de otros organismos; los descomponedores reciclan materia. Ejemplo: pasto → conejo → zorro.	CN06/Unidad-01/CN06-U01-Guia-02.pdf	CN06-U01-Guia-02.pdf
+Q	¿Qué capta la clorofila?	Sal	Arena	Luz	Ruido	C
+Q	Gas liberado en fotosíntesis	Nitrógeno	Helio	Oxígeno	Metano	C
+Q	Productor en pasto → conejo → zorro	Todos	Conejo	Zorro	Pasto	D
+Q	¿Qué reciclan los descomponedores?	Electricidad	Materia	Sonido	Luz solar	B
+Q	Gas utilizado en fotosíntesis	Helio	Dióxido de carbono	Hidrógeno	Argón	B
+U	CN06	2	Cuerpo humano y salud	Reconocer cambios de la pubertad y hábitos saludables.
+M	Pubertad y autocuidado	La pubertad es una etapa de cambios físicos y emocionales que ocurre a ritmos diferentes. El descanso, higiene y alimentación equilibrada ayudan al bienestar. Ante dudas, consulta a un adulto de confianza o profesional de salud.	CN06/Unidad-02/CN06-U02-Guia-01.pdf	CN06-U02-Guia-01.pdf
+M	Actividad física y prevención	La actividad física regular favorece la salud. Una alimentación variada, agua y descanso complementan el movimiento. Evitar el consumo de sustancias dañinas protege el organismo.	CN06/Unidad-02/CN06-U02-Guia-02.pdf	CN06-U02-Guia-02.pdf
+Q	La pubertad ocurre	Solo en adultos	A ritmos diferentes	Sin cambios	Igual día para todos	B
+Q	Hábito saludable	Fumar	Evitar agua	No descansar	Dormir suficiente	D
+Q	Ante dudas de salud conviene	Ocultarlas siempre	Buscar rumores	Consultar a un adulto o profesional	Automedicarse	C
+Q	Actividad física regular favorece	Consumo de tabaco	Bienestar	Deshidratación obligatoria	Falta de sueño	B
+Q	Alimentación saludable debe ser	Solo dulces	Solo bebidas	Sin agua	Variada y equilibrada	D
+U	CN06	3	Energía y materia	Explicar transformaciones de energía y cambios de estado.
+M	Transformaciones de energía	La energía puede transferirse y transformarse. Una ampolleta transforma energía eléctrica en luz y calor. Los alimentos aportan energía química que el cuerpo utiliza para sus funciones.	CN06/Unidad-03/CN06-U03-Guia-01.pdf	CN06-U03-Guia-01.pdf
+M	Estados de la materia	Los sólidos mantienen forma propia; los líquidos fluyen y los gases ocupan el espacio disponible. La fusión es el paso de sólido a líquido; evaporación de líquido a gas; condensación de gas a líquido.	CN06/Unidad-03/CN06-U03-Guia-02.pdf	CN06-U03-Guia-02.pdf
+Q	Ampolleta transforma energía eléctrica en	Agua	Materia nueva	Solo sonido	Luz y calor	D
+Q	Paso de sólido a líquido	Condensación	Evaporación	Solidificación	Fusión	D
+Q	Paso de gas a líquido	Condensación	Ebullición	Sublimación	Fusión	A
+Q	Estado con forma propia	Sólido	Líquido	Vapor	Gas	A
+Q	Energía almacenada en alimentos	Magnética solamente	Química	Luminosa solamente	Sonora	B
+U	CN06	4	La Tierra y el medioambiente	Comprender el suelo, la atmósfera y acciones de protección ambiental.
+M	Suelo y erosión	El suelo contiene minerales, materia orgánica, agua y aire. Se forma lentamente. La erosión transporta partículas por agua o viento; la vegetación ayuda a protegerlo.	CN06/Unidad-04/CN06-U04-Guia-01.pdf	CN06-U04-Guia-01.pdf
+M	Atmósfera e impacto ambiental	La atmósfera es la capa de gases que rodea la Tierra. Participa en la regulación térmica y permite la respiración. Reducir residuos, ahorrar energía y cuidar el agua son acciones de protección ambiental.	CN06/Unidad-04/CN06-U04-Guia-02.pdf	CN06-U04-Guia-02.pdf
+Q	¿Qué ayuda a reducir la erosión?	Vegetación	Quitar raíces	Eliminar todas las plantas	Botar basura	A
+Q	La atmósfera es	Capa de gases	Capa de roca sólida	Un río	Una estrella	A
+Q	El suelo se forma	En un segundo	Solo con plástico	Sin minerales	Lentamente	D
+Q	Agentes de erosión	Imanes	Papel	Luz y sonido solamente	Agua y viento	D
+Q	Acción ambiental responsable	Desperdiciar energía	Ahorrar agua	Quemar residuos sin control	Botar basura al río	B
+U	HI06	1	Formación ciudadana	Comprender la organización política democrática y la participación ciudadana.
+M	Poderes del Estado	En Chile, el Poder Ejecutivo gobierna y administra; el Legislativo participa en la elaboración de leyes; el Judicial resuelve conflictos aplicando el derecho. La separación de poderes contribuye a limitar abusos.	HI06/Unidad-01/HI06-U01-Guia-01.pdf	HI06-U01-Guia-01.pdf
+M	Derechos y participación	Los derechos protegen la dignidad de las personas. Participar puede incluir dialogar, colaborar en la comunidad y votar cuando corresponde legalmente. La convivencia democrática exige respetar opiniones y normas.	HI06/Unidad-01/HI06-U01-Guia-02.pdf	HI06-U01-Guia-02.pdf
+Q	¿Qué poder resuelve juicios?	Ejecutivo	Legislativo	Municipal	Judicial	D
+Q	¿Qué poder participa en elaborar leyes?	Vecinal	Escolar	Legislativo	Judicial	C
+Q	Una acción democrática es	Impedir opiniones	Imponer por fuerza	Dialogar y participar	Ignorar derechos	C
+Q	La separación de poderes ayuda a	Limitar abusos	Eliminar derechos	Suprimir participación	Evitar leyes	A
+Q	Los derechos protegen	Solo objetos	Dignidad de las personas	Solo autoridades	Solo edificios	B
+U	HI06	2	Independencia de Chile	Comprender procesos, actores y etapas de la independencia chilena.
+M	Patria Vieja y Reconquista	La Primera Junta de Gobierno de 1810 inició un proceso de autonomía política. Tras la derrota patriota de Rancagua en 1814 comenzó la Reconquista española. El proceso tuvo distintas posiciones y conflictos.	HI06/Unidad-02/HI06-U02-Guia-01.pdf	HI06-U02-Guia-01.pdf
+M	Patria Nueva e independencia	La victoria patriota en Chacabuco en 1817 abrió la Patria Nueva. La independencia fue proclamada en 1818 y la batalla de Maipú consolidó militarmente el proceso en la zona central.	HI06/Unidad-02/HI06-U02-Guia-02.pdf	HI06-U02-Guia-02.pdf
+Q	Año de la Primera Junta	1814	1818	1810	1910	C
+Q	Año de la proclamación de independencia	1810	1814	1818	1828	C
+Q	Chacabuco ocurrió en	1900	1810	1814	1817	D
+Q	Tras Rancagua comenzó	Reconquista	Guerra del Pacífico	Patria Nueva	República parlamentaria	A
+Q	La independencia fue	Un hecho sin antecedentes	Un proceso con etapas	Una elección municipal	Un fenómeno natural	B
+U	HI06	3	Chile durante el siglo XX	Reconocer cambios sociales, políticos y económicos del siglo XX chileno.
+M	Cuestión social	A fines del siglo XIX y comienzos del XX, la urbanización y el trabajo industrial evidenciaron problemas de vivienda, higiene y condiciones laborales. Organizaciones de trabajadores demandaron mejoras y se impulsaron leyes sociales.	HI06/Unidad-03/HI06-U03-Guia-01.pdf	HI06-U03-Guia-01.pdf
+M	Cambios y democracia	Durante el siglo XX Chile experimentó transformaciones sociales y políticas, ampliación de participación y conflictos. En 1973 ocurrió un golpe de Estado y comenzó una dictadura que terminó en 1990 con el retorno a un gobierno democrático.	HI06/Unidad-03/HI06-U03-Guia-02.pdf	HI06-U03-Guia-02.pdf
+Q	Problema de la cuestión social	Ausencia de ciudades	Exceso de derechos universales	Falta de océanos	Vivienda precaria	D
+Q	Año del golpe de Estado	1810	1925	1973	1990	C
+Q	Retorno a gobierno democrático	1818	1900	1990	1973	C
+Q	Organizaciones obreras buscaban	Impedir higiene	Mejoras laborales	Reducir derechos	Eliminar viviendas	B
+Q	Urbanización significa	Cambio de estaciones	Crecimiento de ciudades	Desaparición de población	Formación de montañas	B
+U	HI06	4	Geografía y regiones de Chile	Reconocer diversidad territorial y relaciones entre población y ambiente.
+M	Zonas naturales	Chile presenta paisajes diversos: Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral. El clima, relieve y disponibilidad de agua influyen en actividades humanas y asentamientos.	HI06/Unidad-04/HI06-U04-Guia-01.pdf	HI06-U04-Guia-01.pdf
+M	Regiones y recursos	Las regiones son divisiones administrativas. Chile posee 16 regiones. Los recursos y actividades varían según el territorio; la minería, agricultura, pesca y turismo son ejemplos. Su aprovechamiento requiere responsabilidad ambiental.	HI06/Unidad-04/HI06-U04-Guia-02.pdf	HI06-U04-Guia-02.pdf
+Q	Número de regiones de Chile	12	20	10	16	D
+Q	Característica frecuente del Norte Grande	Selva tropical extensa	Lluvias diarias	Hielo permanente en toda la zona	Aridez	D
+Q	Actividad frecuente en el norte	Cultivo tropical generalizado	Pesca en montañas	Ninguna	Minería	D
+Q	Las regiones son	Divisiones administrativas	Océanos	Continentes	Planetas	A
+Q	Factor que influye en asentamientos	Nombre del mes	Disponibilidad de agua	Azar únicamente	Color de bandera solamente	B

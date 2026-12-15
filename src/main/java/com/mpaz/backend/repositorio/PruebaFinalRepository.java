@@ -15,4 +15,6 @@ public interface PruebaFinalRepository extends JpaRepository<PruebaFinal, Long> 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from PruebaFinal p where p.id = :id")
     Optional<PruebaFinal> buscarParaActualizar(@Param("id") Long id);
+
+    List<PruebaFinal> findByUnidad_IdOrderByIdAsc(Long id);
 }

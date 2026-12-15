@@ -10,6 +10,8 @@ public class Contenido {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
+    @ManyToOne @JoinColumn(name="unidad_id") public Unidad unidad;
+    public java.time.LocalDateTime fechaCreacion=java.time.LocalDateTime.now();
 
     public String asignatura;
 

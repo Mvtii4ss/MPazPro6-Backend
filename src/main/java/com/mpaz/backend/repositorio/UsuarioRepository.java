@@ -10,4 +10,6 @@ public interface UsuarioRepository
     Optional<Usuario> findByUsuario(String usuario);
 
     boolean existsByUsuario(String usuario);
+
+ java.util.List<Usuario> findByRol(String rol);
 }

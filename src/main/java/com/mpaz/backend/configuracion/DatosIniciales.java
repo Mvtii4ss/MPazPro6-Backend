@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 public class DatosIniciales {
 
     @Bean
+    @org.springframework.core.annotation.Order(1)
     public CommandLineRunner cargarDatos(
             UsuarioRepository usuarios,
             ContenidoRepository contenidos,

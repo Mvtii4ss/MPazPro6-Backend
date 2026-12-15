@@ -62,7 +62,7 @@ public class ResultadoController {
                         )
                 );
 
-        if (!"AUTORIZADO".equals(contenido.estado)) {
+        if (!"AUTORIZADO".equals(contenido.estado)||contenido.unidad==null||!"AUTORIZADO".equals(contenido.unidad.estado)||!contenido.unidad.asignatura.activa) {
 
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
